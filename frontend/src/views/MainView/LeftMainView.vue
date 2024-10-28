@@ -49,13 +49,13 @@ export default {
 .compare-view {
     width: 100%;
     height: 600px;
-    background-color: antiquewhite;
+
 }
 
 .table-view {
     width: 100%;
     height: calc(100% - 605px);
-    margin-top: 5px;
-    background-color: aquamarine
+    margin-top: 3px;
+    background-color: white;
 }
 </style>

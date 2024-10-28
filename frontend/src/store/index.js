@@ -1,10 +1,6 @@
 import Vue from "vue";
 import Vuex from "vuex";
 
-// import Instance from "@/utils/Instance";
-// import Node from "@/utils/Node";
-// import Insight from "@/utils/Insight";
-
 import api from "@/api/data";
 import * as d3 from "d3";
 
@@ -12,6 +8,7 @@ Vue.use(Vuex);
 
 const store = new Vuex.Store({
     state: {
+        dataSetName: "",
         fileName: "",
         selectedTab: "",
         dataNodeLink: {},
@@ -21,15 +18,10 @@ const store = new Vuex.Store({
         setFileName(state, payload) {
             state.fileName = payload;
         },
-        updateSelectedTab(state, payload) {
-            state.selectedTab = payload;
+        setDataSetName(state, payload){
+            state.dataSetName = payload;
         },
-        setDataNodeLink(state, payload) {
-            state.dataNodeLink = payload;
-        },
-        setDataTree(state, payload) {
-            state.dataTree = payload;
-        }
+
     }
 });
 

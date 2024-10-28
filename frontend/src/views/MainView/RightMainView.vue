@@ -1,6 +1,8 @@
 <template>
 
     <div class="right-main">
+        <div class="result-ir"></div>
+        <div class="result-generate"></div>
 
     </div>
 

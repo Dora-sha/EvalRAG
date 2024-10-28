@@ -37,17 +37,17 @@ def convert(obj):
         return [convert(i) for i in obj]
     return obj
 
-@app.route('/get_data_names', methods=['POST'])
-def get_data_names():
-    data_names = dm.get_data_names()
-    return {"dataSetOptions": data_names}
+@app.route('/get_dataset_names', methods=['POST'])
+def get_dataset_names():
+    dataset_names = dm.get_dataset_names()
+    return {"dataSetOptions": dataset_names}
 
-
-@app.route('/get_model_names', methods=['POST'])
-def get_model_names():
+@app.route('/get_table_content', methods=['POST'])
+def get_table_view_content():
     data = request.json
-    model_names = dm.get_model_names(data_name=data["dataName"])
-    return {"modelOptions": model_names}
+    table_list, table_content = dm.get_table_view_content(dataset_name = data["dataSetName"])
+    print("进行输出",table_content)
+    return {"tableName": table_list,"tableContent": table_content}
 
 
 if __name__ == '__main__':

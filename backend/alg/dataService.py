@@ -39,79 +39,34 @@ class DataService():
     def __init__(self):
         pass
 
-    def get_data_names(self):
-        dataset_options = []
-        for key in DataSetType:
-            group = {"label": key, "options": []}
-            for value in DataSetType[key]:
-                size = DataSetInfo[value][0]
-                formatted_value = f"{value:<20} {size:>10}"
-                item = {"value": value}
-                group["options"].append(item)
-            dataset_options.append(group)
+    def get_dataset_names(self):
+        dataset_options = [d for d in os.listdir(DATA_PATH) if os.path.isdir(os.path.join(DATA_PATH, d))]
         return dataset_options
-
-    def get_model_names(self, data_name):
-        model_options = []
-        data_type = DataSetInfo[data_name][1]
-        group = {"label": data_type,"options": []}
-        for value in EmbeddingModelType[data_type]:
-            item = {"value": value}
-            group["options"].append(item)
-        model_options.append(group)
-        return model_options
     
-    def load_fvecs(self, file_path):
-        with open(file_path,"rb") as f:
-            data = f.read()
+    def get_table_view_content(self, dataset_name):
+        # 遍历对应文件夹下的所有 csv 文件
+        dataset_path = os.path.join(DATA_PATH, dataset_name)
 
-        file_len = len(data)
+        file_content_dict = {}  # 返回各个文件的内容
+        file_list = []  # 返回该数据集下的所有文件
 
-        # dim = int(np.frombuffer(data[:4],dtype=np.int32[0]))
-        dim = np.frombuffer(data[:4], dtype=np.int32)[0]
+        for file in os.listdir(dataset_path):
+            if file.endswith(".csv"):
+                file_path = os.path.join(dataset_path, file)
+                df = pd.read_csv(file_path)
+                file_list.append(file)
 
-        n = file_len // (4*(dim + 1))
+            file_data = []
+            for _, row in df.iterrows():
+                # 检查 file 是否在字典中，如果不存在则初始化
+                if file not in file_content_dict:
+                    file_content_dict[file] = []
+                file_content_dict[file].append(row.to_dict())   # 这一步直接以字典的形式进行存储，键值就是表头
 
-        vectors = np.empty((n,dim),dtype=np.float32)
-        offset = 0
-        for i in range(n):
-            offset += 4
-            vectors[i] = np.frombuffer(data[offset:offset+4*dim],dtype=np.float32)
-            offset += 4*dim
-        return n, dim, vectors
-    
-    def build_graph(self, build_set):
-        """
-        建图所需要的一些参数：
-        1. 索引的类型 index_type
-        2. 高维数据 
-        3. 距离的测试指标 =metric
-        4.R 是什么
-        5. L 是什么
-        """
-        # 首先，先判断下符合该设置条件的 index 是否存在
-        # 构造路径
+        return file_list, file_content_dict
 
-        dataset_name = build_set['dataset_name']
-        model_name = build_set['model_name']
-        index_type = build_set['index_type']
-        metric = build_set['metric']
-        r = build_set['r']
-        l = build_set['l']
-        index_path = dataset_name + "_" + model_name + "_"  + metric + "_" + str(r) + "_" + str(l) + "." + index_type
-            # 检查文件是否存在
-        if os.path.exists(index_path):
-            print(f"The file '{index_path}' exists.")
-            # 这里直接使用 load 的方法进行
-        else:
-            print(f"The file '{index_path}' does not exist.")
-            # 开始建图
-            # 首先先读数据
-            data_path = os.path.join(ROOT_PATH, "index", "embeddingVector", dataset_name + "_" + model_name + ".fvecs")
-            n, dim, data = self.load_fvecs(data_path)
-            # index = glass.Index(index_type = index_type, dim = dim, metric = metric,R = r,L = l)
-            # graph = index.build(data)
-        return data
+
+
 
 
 

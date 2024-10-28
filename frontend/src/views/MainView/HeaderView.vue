@@ -1,6 +1,10 @@
 <template>
 
     <div class="header-main">
+        <el-select v-model="selectedDataSet" clearable placeholder="Please select one dataset" class="selector-class">
+            <el-option v-for="item in this.dataSetOptions" :key="item" :label="item" :value="item">
+            </el-option>
+        </el-select>
     </div>
 
 </template>
@@ -19,8 +23,32 @@ export default {
     },
     data() {
         return {
+            options: [1,2,3,4],
+            selectedDataSet: '',
+            dataSetOptions: [],
         };
     },
+    mounted() {
+        this.getDataSetNames()
+    },
+    methods: {
+        async getDataSetNames(){
+            const response = await api.getDataNames()
+            console.log("对这个进行输出",response)
+            this.dataSetOptions = response["data"]["dataSetOptions"]
+            
+        }
+    },
+    computed: {
+        ...mapState({
+            dataSetName: "dataSetName"
+        })
+    },
+    watch: {
+        selectedDataSet(newVal) {
+            this.$store.commit("setDataSetName", newVal)
+        }
+    }
 
 };
 
@@ -28,9 +56,15 @@ export default {
 
 <style scoped lang="scss">
 .header-main {
+    display: flex;
     width: 100%;
     height: 100%;
     box-sizing: border-box;
-    padding: 0px 1px 5px 10px;
+    align-items: center;
+    padding: 0px 0px 0px 20px;
+}
+
+.selector-class{
+    box-sizing: border-box;
 }
 </style>

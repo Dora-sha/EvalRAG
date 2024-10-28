@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const service = axios.create({
-    baseURL: "http://10.16.70.46:8887/",
+    baseURL: "http://10.16.70.46:8787/",
     timeout: 10000000
 })
 

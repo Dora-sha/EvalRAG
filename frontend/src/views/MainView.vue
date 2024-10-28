@@ -66,12 +66,12 @@ export default {
 
 .main-view {
     width: calc(100% - 10px);
-    height: calc(100% - 45px);
+    height: calc(100% - 40px);
     margin-left: 5px;
     margin-top: 3px;
     box-sizing: border-box;
     display: flex;
-    gap: 5px;
+    gap: 3px;
 
     .left-view {
         flex: 8;
