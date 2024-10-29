@@ -72,6 +72,7 @@ export default {
     box-sizing: border-box;
     display: flex;
     gap: 3px;
+    overflow: hidden;
 
     .left-view {
         flex: 8;

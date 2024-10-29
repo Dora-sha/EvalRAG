@@ -6,8 +6,9 @@
             </el-option>
         </el-select>
 
-        <el-select v-model="value2" :placeholder="placeholder2" :filterable="isFilterable" allow-create class="selector-second" @change="selectorChange">
-            <el-option v-for="item2 in options2" :key="item2" :label="item2" :value="item2" >
+        <el-select v-model="value2" :placeholder="placeholder2" :filterable="isFilterable" allow-create
+            class="selector-second" @change="selectorChange">
+            <el-option v-for="item2 in options2" :key="item2" :label="item2" :value="item2">
             </el-option>
         </el-select>
 
@@ -50,7 +51,7 @@ export default {
         };
     },
     methods: {
-        selectorChange(){
+        selectorChange() {
             this.$emit("selectorChanged", this.value2);
         }
     },

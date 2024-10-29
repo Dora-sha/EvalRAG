@@ -22,6 +22,7 @@ html, body {
   height: 100%;
   margin: 0 !important;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 #app {

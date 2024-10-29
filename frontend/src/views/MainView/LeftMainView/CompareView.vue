@@ -23,7 +23,13 @@
 
 
         </div>
-        <div class="text-show-main"></div>
+
+        <div class="text-show-main">
+            {{this.$store.state.selectedQueryInfo}}
+
+
+
+        </div>
     </div>
 
 </template>
@@ -45,6 +51,34 @@ export default {
         return {
         };
     },
+    methods: {
+        async getSelectedQueryPage() {
+            let file = this.$store.state.selectedQuery["fileName"];
+            let rowIndex = this.$store.state.selectedQuery["rowIndex"]
+            let dataSetName = this.$store.state.dataSetName
+            const response = await api.getSelectedQuery({ "dataSetName": dataSetName, "fileName": file, "rowIndex": rowIndex })
+            this.$store.commit("setSelectedQueryInfo", response["data"])
+        }
+
+    },
+    computed: {
+        ...mapState({
+            selectedQuery: "selectedQuery"
+
+        })
+
+
+    },
+    watch: {
+        selectedQuery(oldVal, newVal) {
+            if (oldVal !== newVal) {
+                console.log("是否被触发!!!")
+                this.getSelectedQueryPage()
+            }
+
+
+        }
+    }
 
 };
 
@@ -87,22 +121,22 @@ export default {
 .chunk-class {
     height: 40px;
     box-sizing: border-box;
-    padding: 10px 10px 10px 10px;  /* 修正 padding 语法 */
+    padding: 10px 10px 10px 10px;
+    /* 修正 padding 语法 */
 }
 
 
 .embed-class {
     height: 40px;
     box-sizing: border-box;
-    padding: 10px 10px 10px 10px;  /* 修正 padding 语法 */
+    padding: 10px 10px 10px 10px;
+    /* 修正 padding 语法 */
 }
 
 .chatllm-class {
     height: 40px;
     box-sizing: border-box;
-    padding: 10px 10px 10px 10px;  /* 修正 padding 语法 */
+    padding: 10px 10px 10px 10px;
+    /* 修正 padding 语法 */
 }
-
-
-
 </style>

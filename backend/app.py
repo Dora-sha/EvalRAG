@@ -46,8 +46,17 @@ def get_dataset_names():
 def get_table_view_content():
     data = request.json
     table_list, table_content = dm.get_table_view_content(dataset_name = data["dataSetName"])
-    print("进行输出",table_content)
     return {"tableName": table_list,"tableContent": table_content}
+
+@app.route('/get_query_page', methods=['POST'])
+def get_query_info():
+    data = request.json
+    query_info_dict = dm.get_query_info(
+        dataset_name=data["dataSetName"],
+        file_name=data["fileName"],
+        row_index=data["rowIndex"]
+    )
+    return query_info_dict
 
 
 if __name__ == '__main__':

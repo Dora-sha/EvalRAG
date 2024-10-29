@@ -15,5 +15,12 @@ export default {
             data
         })
     },
+    getSelectedQuery(data){
+        return request({
+            url: "/get_query_page",
+            method: "post",
+            data
+        })
+    }
 
 };

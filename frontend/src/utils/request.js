@@ -21,7 +21,7 @@ service.interceptors.response.use(
             return Promise.reject(response);
         } else {
             return Promise.resolve(response);
-        }node
+        } node
     },
     error => {
         let code = 0, errMsg = '';

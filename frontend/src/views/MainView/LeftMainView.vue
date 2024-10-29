@@ -43,6 +43,8 @@ export default {
     width: 100%;
     height: 100%;
     box-sizing: border-box;
+    overflow: hidden;
+    
     // padding: 0px 1px 5px 10px;
 }
 

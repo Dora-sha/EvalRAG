@@ -9,17 +9,26 @@ Vue.use(Vuex);
 const store = new Vuex.Store({
     state: {
         dataSetName: "",
-        fileName: "",
-        selectedTab: "",
-        dataNodeLink: {},
-        dataTree: {}
+        selectedQuery: {
+            "fileName": "",
+            "rowIndex": -1
+        },
+        selectedQueryInfo: {
+            "query": "",
+            "text": "",
+            "answer": ""
+        }
+
     },
     mutations: {
-        setFileName(state, payload) {
-            state.fileName = payload;
-        },
         setDataSetName(state, payload){
             state.dataSetName = payload;
+        },
+        setSelectedQuery(state, payload){
+            state.selectedQuery = payload;
+        },
+        setSelectedQueryInfo(state, payload){
+            state.selectedQueryInfo = payload;
         },
 
     }

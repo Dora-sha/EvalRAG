@@ -33,7 +33,6 @@ INDEXS_PATH = os.path.join(ROOT_PATH,'index','indexes')
 
 # data using now
 df, df_name = None, ''
-df_dict = {}
 
 class DataService():
     def __init__(self):
@@ -64,6 +63,34 @@ class DataService():
                 file_content_dict[file].append(row.to_dict())   # 这一步直接以字典的形式进行存储，键值就是表头
 
         return file_list, file_content_dict
+
+    def get_query_info(self, dataset_name, file_name, row_index):
+
+        if dataset_name == "single-topic-rag":
+            file_path = os.path.join(DATA_PATH, dataset_name, file_name)
+            document_path = os.path.join(DATA_PATH, dataset_name, "documents.csv")
+            df = pd.read_csv(file_path)
+            
+            # 检查是否有'document_index'列
+            if 'document_index' not in df.columns:
+                raise ValueError("'document_index'列不存在于CSV文件中")
+            else:
+                document_index = df.loc[row_index, 'document_index']
+                query = df.loc[row_index, 'question']
+                answer = df.loc[row_index, 'answer']               
+                document_df = pd.read_csv(document_path)
+                document_row = document_df[document_df['index'] == document_index]
+                document = document_row['text'].values[0]
+
+            query_info_dict = {
+                "text": document,
+                "query": query,
+                "answer": answer
+            }
+        
+        return query_info_dict
+
+
 
 
 
